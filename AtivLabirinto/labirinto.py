@@ -88,3 +88,17 @@ class Labirinto:
 
             Labirinto.exibir(lab, (i,j))
             print()
+
+if __name__ == "__main__":
+
+    tamanho = 15
+
+    lab = Labirinto.criar(tamanho)
+
+    pilha = Pilha()
+
+    print("LABIRINTO INICIAL:")
+    Labirinto.exibir(lab)
+    print()
+
+    Labirinto.buscar_saida(lab, pilha)
