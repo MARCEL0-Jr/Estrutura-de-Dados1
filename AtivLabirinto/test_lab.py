@@ -3,7 +3,6 @@ from labirinto import Marca
 from pilha import Pilha
 import pytest
 
-@pytest.fixture
 def test_criar():
     labirinto = Labirinto.criar(15)
 
