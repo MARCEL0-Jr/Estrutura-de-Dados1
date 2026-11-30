@@ -1,4 +1,6 @@
 import random
+import os
+from time import sleep
 from enum import Enum
 from pilha import Pilha
 
@@ -33,21 +35,22 @@ class Labirinto:
     def exibir(lab, rato = None):
         simbolo = {
             Marca.Livre: " ",
-            Marca.Parede: "#",
+            Marca.Parede: "█",
             Marca.Visitado: ".",
-            Marca.Beco: "x"
+            Marca.Beco: "░"
         }
 
         n = len(lab)
-
+        os.system('cls' if os.name == 'nt' else 'clear')
         for i in range(n):
             for j in range(n):
                 if rato == (i,j):
-                    print("Rato", end="")
+                    print("☺", end="")
                 else:
                     print(simbolo[lab[i][j]], end="")
             print()
-
+        sleep(0.3)
+        
     def buscar_saida(lab, pilha):
         n = len(lab)
 
