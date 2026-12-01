@@ -4,7 +4,7 @@ from time import sleep
 from enum import Enum
 from pilha import Pilha
 
-class Marca(Enum):
+class Marca(Enum): #Definição
     Livre = 0
     Parede = 1
     Visitado = 2
@@ -13,23 +13,23 @@ class Marca(Enum):
 class Labirinto:
     def criar(n):
         lab = [[
-        Marca.Livre for _ in range(n)] for _ in range(n)]
+        Marca.Livre for _ in range(n)] for _ in range(n)] #Matriz quadrada
 
         for i in range(n):
-            lab[0][i] = Marca.Parede #Esquerda        
-            lab[n-1][i] = Marca.Parede #Direita
-            lab[i][0] = Marca.Parede #Cima
-            lab[i][n-1] = Marca.Parede #Baixo
+            lab[0][i] = Marca.Parede #Cima         
+            lab[n-1][i] = Marca.Parede #Baixo
+            lab[i][0] = Marca.Parede #Esquerda
+            lab[i][n-1] = Marca.Parede #Direita
 
-        for i in range(1, n-1):
-            for j in range(1, n-1):
+        for i in range(1, n-1): #Linha
+            for j in range(1, n-1): #Coluna
                 if random.randrange(3) == 0:
-                    lab[i][j] = Marca.Parede
+                    lab[i][j] = Marca.Parede #1/3
                 else:
-                    lab[i][j] = Marca.Livre
+                    lab[i][j] = Marca.Livre #2/3
 
-        lab [1][1] = Marca.Livre
-        lab [n-2][n-1] = Marca.Livre
+        lab [1][1] = Marca.Livre #Início
+        lab [n-2][n-1] = Marca.Livre #Saída
         return lab
 
     def exibir(lab, rato = None):
@@ -42,8 +42,8 @@ class Labirinto:
 
         n = len(lab)
         os.system('cls' if os.name == 'nt' else 'clear')
-        for i in range(n):
-            for j in range(n):
+        for i in range(n): #Linha
+            for j in range(n): #Coluna
                 if rato == (i,j):
                     print("☺", end="")
                 else:
@@ -59,15 +59,15 @@ class Labirinto:
 
         while True:
 
-            if (i,j) == (n - 2, n -1):
+            if (i,j) == (n - 2, n -1): #Verifica se encontrou a saída
                 Labirinto.exibir(lab, (i,j))
                 return True
 
             lab[i][j] = Marca.Visitado
 
             if lab[i][j+1] == Marca.Livre: # Direita
-                pilha.push(i * 100 + j)
-                j += 1
+                pilha.push(i * 100 + j) #Guarda a posição atual na pilha
+                j += 1 #Move o rato
             elif lab[i+1][j] == Marca.Livre: # Baixo
                 pilha.push(i * 100 + j)
                 i += 1
@@ -84,10 +84,11 @@ class Labirinto:
                     Labirinto.exibir(lab)
                     return False
                 
-                posicao = pilha.pop()
+                posicao = pilha.pop() #Recupera uma posição anterior
 
-                i = posicao // 100
-                j = posicao % 100
+                #Recupera as coordenadas
+                i = posicao // 100 #Divisão inteira
+                j = posicao % 100 #Resto
 
             Labirinto.exibir(lab, (i,j))
             print()

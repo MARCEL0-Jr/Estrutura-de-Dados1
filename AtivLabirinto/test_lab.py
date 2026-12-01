@@ -41,7 +41,7 @@ def test_buscar_saida():
         [Marca.Parede, Marca.Parede, Marca.Parede, Marca.Parede, Marca.Parede]
     ]
 
-    pilha = Pilha()
+    pilha = Pilha
 
     resultado = Labirinto.buscar_saida(labirinto, pilha)
 
