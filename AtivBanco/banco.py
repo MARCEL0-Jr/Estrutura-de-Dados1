@@ -32,27 +32,27 @@ def simular_banco():
     """
     Simula o funcionamento de uma agência bancária durante 4 horas.
     """
-    fila = Fila()
+    fila = Fila() #Armazena o horário de chegada
     guiches = ListaLigada()
 
     cronometro = 0
     total_clientes = 0
     tempo_espera = 0
 
-    for i in range(3):
-        guiches.adicionar(0)
+    for i in range(3): #Inicializando os guiches
+        guiches.adicionar(0) #O zero significa q está livre o guiche
 
     while cronometro < FIM or not fila.vazia():
 
         if cliente_chegou() and cronometro < FIM:
-            fila.enqueue(cronometro)
+            fila.enqueue(cronometro) #add o horário de chegada do cliente no final da fila
         
         for i in range(3):
             tempo_guiche = guiches.obter(i)
 
             if tempo_guiche == 0 and not fila.vazia():
-                chegada = fila.dequeue()
-                tempo_espera += (cronometro - chegada) / 60
+                chegada = fila.dequeue() #Retira o primeiro cliente da fila e guarda seu horário de chegada 
+                tempo_espera += (cronometro - chegada) / 60 #Calcula o tempo de espera em min
 
                 guiches.remover(i)
                 guiches.inserir(i, transacao())
@@ -62,7 +62,7 @@ def simular_banco():
         for i in range(3):
             tempo_restante = guiches.obter(i)
 
-            if tempo_restante > 0:
+            if tempo_restante > 0: #Verifica se o guiche está ocupado
                 tempo_restante -= 1
                 
                 guiches.remover(i)
